@@ -19,6 +19,7 @@ Deployment
 This is a static web app, so it can be deployed to any static hosting service:
 
     GitHub Pages: Upload the files to a GitHub repository and enable Pages in the repository settings.
+         le lien de votre dépôt GitHub et l'URL de l'application déployée:    https://oussemadhahri.github.io/final-project-AI4/
     Netlify: Drag and drop the project folder to Netlify's deployment interface.
     Vercel: Connect your repository to Vercel for automatic deployments.
 
@@ -35,3 +36,4 @@ Project Structure
     script.js: JavaScript for dynamic content generation
     README.md: This file
     PROJECT_SPEC.md: Project specification
+
