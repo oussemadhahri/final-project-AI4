@@ -1,0 +1,164 @@
+/* Thèmes avec variables */
+:root {
+  --bg-gradient: linear-gradient(135deg, #667eea 0%, #417e82 100%);
+  --text-color: #333;
+  --card-bg: rgba(255, 255, 255, 0.95);
+  --header-bg: rgba(255, 255, 255, 0.1);
+  --accent-color: #667eea;
+}
+
+[data-theme="dark"] {
+  --bg-gradient: linear-gradient(135deg, #1e1e2f 0%, #2c2c54 100%);
+  --text-color: #f1f1f1;
+  --card-bg: rgba(40, 40, 60, 0.9);
+  --header-bg: rgba(255, 255, 255, 0.05);
+  --accent-color: #a29bfe;
+}
+
+/* Base */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: var(--bg-gradient);
+  color: var(--text-color);
+  min-height: 100vh;
+  transition: background 0.6s ease, color 0.4s ease;
+}
+
+header {
+  background: var(--header-bg);
+  backdrop-filter: blur(10px);
+  text-align: center;
+  padding: 2rem 0;
+  color: white;
+  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+  position: relative;
+}
+
+/* Bouton thème */
+.theme-toggle {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  background: transparent;
+  border: 2px solid white;
+  color: white;
+  border-radius: 30px;
+  padding: 8px 14px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+}
+.theme-toggle:hover {
+  background: white;
+  color: #61b8af;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 2.5rem;
+  font-weight: 300;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+header p {
+  margin-top: 0.5rem;
+  opacity: 0.9;
+}
+
+/* Grille des films */
+.movie-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 2rem;
+  padding: 3rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* Cartes */
+.movie-card {
+  background: var(--card-bg);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  animation: fadeIn 0.8s ease forwards;
+  opacity: 0;
+}
+.movie-card:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+}
+
+/* Animation d'apparition */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.movie-card img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+.movie-card:hover img {
+  transform: scale(1.05);
+}
+
+.movie-card-content {
+  padding: 1.5rem;
+}
+
+.movie-card h3 {
+  margin: 0 0 0.5rem 0;
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--text-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.movie-year {
+  font-size: 0.9rem;
+  color: #aaa;
+  background: rgba(149, 165, 166, 0.1);
+  padding: 0.2rem 0.5rem;
+  border-radius: 12px;
+}
+
+.movie-rating {
+  color: #f39c12;
+  margin-bottom: 0.75rem;
+}
+
+.movie-card p {
+  margin: 0 0 1rem 0;
+  color: #7f8c8d;
+}
+
+.movie-genre {
+  display: inline-block;
+  background: var(--accent-color);
+  color: white;
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+@media (max-width: 768px) {
+  .movie-container {
+    padding: 1.5rem;
+    gap: 1.5rem;
+  }
+
+  header h1 {
+    font-size: 2rem;
+  }
+}
